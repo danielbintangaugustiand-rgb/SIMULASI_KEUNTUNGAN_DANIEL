@@ -14,7 +14,7 @@ def run_simulation(iklan, diskon):
     delta = prediction - baseline_pred
     return prediction, delta
 
-st.title("🚀🚀 Simulator Kebijakan Keuntungan Toko")
+st.title("Simulator Kebijakan Keuntungan Toko")
 st.write("Gunakan slider untuk menguji skenario 'What-If'.")
 
 st.sidebar.header("Tuas Kebijakan (Intervensi)")
@@ -53,3 +53,12 @@ if st.session_state.history:
 
     if st.button("HAPUS HISTORY"):
         st.session_state.history = []
+
+    csv = df_hist.to_csv(index=False).encode('utf-8')
+
+    st.download_button(
+        label="Download History CSV",
+        data=csv,
+        file_name="history_simulasi.csv",
+        mime="text/csv"
+    )
