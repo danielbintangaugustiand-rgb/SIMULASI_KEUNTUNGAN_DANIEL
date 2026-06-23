@@ -47,6 +47,26 @@ if st.button("Simpan Skenario"):
         "Keuntungan (Juta)": round(hasil_pred, 2)
     })
 
+st.subheader("Analisis Risiko Strategi")
+
+warning = []
+
+if diskon_slider > 30:
+    warning.append("Diskon terlalu tinggi, berisiko mengurangi margin keuntungan.")
+
+if iklan_slider < 5:
+    warning.append("Anggaran iklan terlalu rendah, potensi pasar tidak maksimal.")
+
+if hasil_pred < baseline_pred:
+    warning.append("Strategi ini menghasilkan keuntungan lebih rendah dari baseline.")
+
+if warning:
+    for w in warning:
+        st.warning(w)
+else:
+    st.success("Strategi tergolong aman dan cukup optimal.")
+
+
 if st.session_state.history:
     df_hist = pd.DataFrame(st.session_state.history)
     st.dataframe(df_hist)
